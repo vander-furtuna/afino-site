@@ -23,7 +23,7 @@ export function PresetPicker({ selected, onSelect }: { selected: Preset; onSelec
   return (
     <fieldset className="min-w-0">
       <legend className="sr-only">Preset</legend>
-      <div ref={list} className="relative flex gap-1 overflow-x-auto p-2 md:absolute md:inset-0 md:flex-col md:overflow-x-hidden md:overflow-y-auto">
+      <div ref={list} className="scrollbar-hidden relative flex gap-1 overflow-x-auto p-2 md:absolute md:inset-0 md:flex-col md:overflow-x-hidden md:overflow-y-auto">
         {GROUPS.map(({ id, label }) => (
           <fieldset key={id} aria-label={label} className="flex shrink-0 gap-1 md:flex-col md:pb-2">
             <p aria-hidden className="text-muted-foreground hidden px-3 pt-1 pb-1 text-xs md:block">
