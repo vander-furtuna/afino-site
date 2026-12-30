@@ -21,13 +21,13 @@ Atualizado em 30/12/2026.
 
 - O som, por ouvido: só por medição.
 - Firefox, Safari e Edge, celular de verdade e leitor de tela.
-- CI no GitHub e hospedagem: o repositório só existe no PC de Vander.
+- Hospedagem: a página ainda não foi publicada. O repositório no GitHub é privado.
 
 ## Para publicar
 
 1. Publicar a beta do Afino e preencher `RELEASE` (`release.constant.ts`).
 2. Escolher o endereço e definir `NEXT_PUBLIC_SITE_URL` no build, para a imagem de compartilhamento.
-3. Vander autoriza criar o repositório no GitHub e publicar.
+3. Vander autoriza abrir o repositório e publicar a página.
 
 ## Depois
 
