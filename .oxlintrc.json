@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "nextjs", "import", "jsx-a11y", "unicorn", "vitest"],
+  "categories": { "correctness": "error", "suspicious": "error" },
+  "ignorePatterns": [".next", "out", "node_modules", "docs", "next-env.d.ts", "playwright-report", "test-results"],
+  "rules": {
+    "import/no-cycle": "error",
+    "import/no-unassigned-import": "off",
+    "react/react-in-jsx-scope": "off",
+    "typescript/no-explicit-any": "error"
+  },
+  "overrides": [
+    {
+      "files": ["src/features/*/domain/**"],
+      "rules": {
+        "no-restricted-imports": ["error", {
+          "patterns": [{
+            "group": ["react", "react/*", "react-dom", "next", "next/*", "motion", "motion/*", "**/components/**"],
+            "message": "O domínio não depende de framework nem da interface (docs/architecture.md)."
+          }]
+        }]
+      }
+    }
+  ]
+}

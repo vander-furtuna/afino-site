@@ -1,0 +1,29 @@
+# Status
+
+Atualizado em 30/12/2026.
+
+## Implementado
+
+- Página única em português: apresentação, demonstração da curva, modos, recursos, cuidados antes de instalar, perguntas e botão de baixar.
+- Temas claro e escuro, versão para celular, página 404 e imagem para links compartilhados.
+- Lint, tipos, testes e CI escrita para o GitHub.
+
+## Validado
+
+- Curva igual à do programa nos 26 presets, com diferença menor que 0,001 dB.
+- Página pronta no Chrome, em tamanho de computador e de celular, sem erros de acessibilidade no axe.
+
+## Não validado
+
+- Firefox, Safari e Edge, celular de verdade e leitor de tela.
+- CI no GitHub e hospedagem: o repositório só existe no PC de Vander.
+
+## Para publicar
+
+1. Publicar a beta do Afino e preencher `RELEASE` (`release.constant.ts`).
+2. Escolher o endereço e definir `NEXT_PUBLIC_SITE_URL` no build, para a imagem de compartilhamento.
+3. Vander autoriza criar o repositório no GitHub e publicar.
+
+## Depois
+
+- Versão em inglês.
