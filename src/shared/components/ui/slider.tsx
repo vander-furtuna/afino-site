@@ -24,9 +24,14 @@ function Slider({
       <SliderPrimitive.Thumb
         aria-label={label}
         aria-valuetext={valueText}
-        className="focus-ring border-control-border bg-control grid size-5 place-items-center rounded-full border shadow-sm"
+        className="focus-ring block size-5 rounded-full"
       >
-        <span className="bg-primary size-2.5 rounded-full transition-transform duration-150 group-hover:scale-125 group-active:scale-90" />
+        {/* Uma figura só, sem sombra: em telas a 125%, a sombra e as medidas quebradas fazem o ponto parecer fora do centro. */}
+        <svg aria-hidden viewBox="0 0 20 20" className="block size-5">
+          <circle cx="10" cy="10" r="10" className="fill-control" />
+          <circle cx="10" cy="10" r="9.5" fill="none" className="stroke-control-edge" />
+          <circle cx="10" cy="10" className="fill-primary transition-[r] duration-150 [r:6px] group-hover:[r:7px] group-active:[r:5px]" />
+        </svg>
       </SliderPrimitive.Thumb>
     </SliderPrimitive.Root>
   );

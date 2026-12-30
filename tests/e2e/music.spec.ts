@@ -86,21 +86,27 @@ test("a lista de músicas funciona pelo teclado e cabe na tela", async ({ page }
   const list = page.getByRole("listbox");
   await expect(list).toBeVisible();
   await expect(page.getByRole("option", { selected: true })).toBeFocused();
+  // Enquanto a lista se desdobra, o texto está meio transparente, e o axe reclamaria do contraste.
+  await list.evaluate((node) => Promise.all(node.getAnimations().map(({ finished }) => finished)));
   const { violations } = await new AxeBuilder({ page }).include("[role=listbox]").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
   expect(violations.map(({ id }) => id)).toEqual([]);
   const box = await list.boundingBox();
   const screen = page.viewportSize();
   expect(box && screen && box.x >= 0 && box.y >= 0 && box.x + box.width <= screen.width && box.y + box.height <= screen.height).toBe(true);
   await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("option", { name: /^She Dreams/ })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(song).toHaveText("Pop rock: She Dreams in Blue");
   await expect(song).toBeFocused();
   // A inicial do título também escolhe.
   await page.keyboard.press("Enter");
+  await expect(page.getByRole("option", { selected: true })).toBeFocused();
   await page.keyboard.press("m");
+  await expect(page.getByRole("option", { name: /^Metalmania/ })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(song).toHaveText("Metal: Metalmania");
   await page.keyboard.press("Enter");
+  await expect(list).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(list).toBeHidden();
   await expect(song).toHaveText("Metal: Metalmania");
