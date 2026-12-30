@@ -1,3 +1,4 @@
+import { AxeBuilder } from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
 // Num computador ocupado, a música demora a começar. As medidas do som continuam com a mesma tolerância.
@@ -77,6 +78,34 @@ test("os controles mudam o som que sai da página", async ({ page }) => {
   await expect(page.getByTestId("volume-note")).toHaveText("Volume reduzido em 12,0 dB para não distorcer");
 });
 
+test("a lista de músicas funciona pelo teclado e cabe na tela", async ({ page }) => {
+  await page.goto("/");
+  const song = page.getByRole("combobox", { name: "Música" });
+  await song.focus();
+  await page.keyboard.press("Enter");
+  const list = page.getByRole("listbox");
+  await expect(list).toBeVisible();
+  await expect(page.getByRole("option", { selected: true })).toBeFocused();
+  const { violations } = await new AxeBuilder({ page }).include("[role=listbox]").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  expect(violations.map(({ id }) => id)).toEqual([]);
+  const box = await list.boundingBox();
+  const screen = page.viewportSize();
+  expect(box && screen && box.x >= 0 && box.y >= 0 && box.x + box.width <= screen.width && box.y + box.height <= screen.height).toBe(true);
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(song).toHaveText("Pop rock: She Dreams in Blue");
+  await expect(song).toBeFocused();
+  // A inicial do título também escolhe.
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("m");
+  await page.keyboard.press("Enter");
+  await expect(song).toHaveText("Metal: Metalmania");
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Escape");
+  await expect(list).toBeHidden();
+  await expect(song).toHaveText("Metal: Metalmania");
+});
+
 test("nenhuma música é baixada antes do clique, e todas tocam", async ({ page }) => {
   const requested = new Set<string>();
   page.on("request", (request) => request.url().endsWith(".mp3") && requested.add(new URL(request.url()).pathname));
@@ -84,11 +113,15 @@ test("nenhuma música é baixada antes do clique, e todas tocam", async ({ page 
   await page.waitForLoadState("networkidle");
   expect(requested.size).toBe(0);
 
-  const song = page.getByLabel("Música", { exact: true });
+  const song = page.getByRole("combobox", { name: "Música" });
   const position = page.getByRole("slider", { name: "Posição na música" });
   await page.getByRole("button", { name: "Tocar" }).click();
-  for (const { value } of await song.locator("option").evaluateAll((nodes) => nodes.map((node) => ({ value: (node as HTMLOptionElement).value })))) {
-    await song.selectOption(value);
+  await song.click();
+  const count = await page.getByRole("option").count();
+  await page.keyboard.press("Escape");
+  for (let i = 0; i < count; i++) {
+    await song.click();
+    await page.getByRole("option").nth(i).click();
     await expect(page.getByTestId("song-credit").getByRole("link")).toHaveCount(2);
     await expect(position).toHaveAttribute("aria-valuenow", /^[1-9]/, START);
   }

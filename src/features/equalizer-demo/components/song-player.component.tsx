@@ -1,6 +1,7 @@
-import { CaretDownIcon, PauseIcon, PlayIcon } from "@phosphor-icons/react";
+import { PauseIcon, PlayIcon } from "@phosphor-icons/react";
 
 import { Button } from "@/shared/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/components/ui/select";
 import { Slider } from "@/shared/components/ui/slider";
 
 import { SONG_SECONDS, SONGS } from "../constants/songs.constant";
@@ -34,23 +35,27 @@ export function SongPlayer({ song, status, position, onToggle, onSongChange, onS
             <PlayIcon key="play" aria-hidden weight="fill" size={18} className="animate-pop" />
           )}
         </Button>
-        <div className="relative min-w-0 flex-1 sm:max-w-80">
-          <select
-            aria-label="Música"
+        <div className="min-w-0 flex-1 sm:max-w-80">
+          <Select
             value={song.id}
-            onChange={({ target }) => {
-              const next = SONGS.find(({ id }) => id === target.value);
+            onValueChange={(value) => {
+              const next = SONGS.find(({ id }) => id === value);
               if (next) onSongChange(next);
             }}
-            className="focus-ring border-control-border border-b-control-edge bg-control hover:bg-control-hover rounded-control h-10 w-full cursor-pointer appearance-none truncate border pr-9 pl-3 text-sm"
           >
-            {SONGS.map(({ id, style, title }) => (
-              <option key={id} value={id}>
-                {style}: {title}
-              </option>
-            ))}
-          </select>
-          <CaretDownIcon aria-hidden size={14} className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2" />
+            <SelectTrigger aria-label="Música">
+              <SelectValue>
+                {song.style}: {song.title}
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              {SONGS.map(({ id, style, title }) => (
+                <SelectItem key={id} value={id} description={style}>
+                  {title}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
         <div className="flex w-full items-center gap-3 sm:w-auto sm:flex-1">
           <Slider

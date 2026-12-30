@@ -32,6 +32,8 @@
   --curve-2: #6d4bff;
   --curve-3: #1c6bff;
   --curve-4: #0089c4;
+  --flyout: #fbfbfb;
+  --flyout-shadow: 0 8px 16px #00000024;
   --shadow-window: 0 32px 64px #00000030, 0 2px 21px #00000024;
 }
 
@@ -64,6 +66,8 @@
   --curve-2: #a98bff;
   --curve-3: #55a8ff;
   --curve-4: #48e0ff;
+  --flyout: #2c2c2c;
+  --flyout-shadow: 0 8px 16px #00000042;
   --shadow-window: 0 32px 64px #00000085, 0 2px 21px #00000066;
 }
 
@@ -91,10 +95,12 @@
   --color-link: var(--link);
   --color-caution: var(--caution);
   --color-caution-icon: var(--caution-icon);
+  --color-flyout: var(--flyout);
   --color-acrylic: var(--acrylic);
   --radius-control: 4px;
   --radius-overlay: 8px;
   --shadow-window: var(--shadow-window);
+  --shadow-flyout: var(--flyout-shadow);
   --animate-expand: expand 167ms cubic-bezier(0, 0, 0, 1);
   --animate-collapse: collapse 120ms cubic-bezier(1, 0, 1, 1);
 
@@ -102,6 +108,7 @@
   --animate-lift: lift 1100ms cubic-bezier(0.1, 0.9, 0.2, 1) backwards;
   --animate-bloom: bloom 1600ms cubic-bezier(0.1, 0.9, 0.2, 1) backwards;
   --animate-swap: swap 300ms cubic-bezier(0, 0, 0, 1);
+  --animate-unfold: unfold 200ms cubic-bezier(0, 0, 0, 1);
   --animate-pop: pop 200ms cubic-bezier(0, 0, 0, 1);
 
   @keyframes rise {
@@ -116,6 +123,10 @@
   }
   @keyframes swap {
     from { opacity: 0; translate: var(--swap-from, 0 8px); }
+  }
+  @keyframes unfold {
+    from { opacity: 0; clip-path: inset(35% 0 round 8px); }
+    to { clip-path: inset(-24px round 8px); }
   }
   @keyframes pop {
     from { opacity: 0; scale: 0.6; }
