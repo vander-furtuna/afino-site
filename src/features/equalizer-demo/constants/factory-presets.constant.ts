@@ -1,0 +1,31 @@
+import type { Preset } from "../domain/preset.entity";
+
+/** Os mesmos presets de fábrica de `src/core/presets.h`, no repositório do programa. O teste compara os dois. */
+export const FACTORY_PRESETS: readonly Preset[] = [
+  { name: "Plano", use: "sem ajuste", group: "flat", bands: [] },
+  { name: "Clássica", use: "tradicional", group: "traditional", bands: [{ kind: "bell", hz: 60, gainDb: 5, q: 0.7 }, { kind: "bell", hz: 230, gainDb: 3, q: 0.7 }, { kind: "bell", hz: 910, gainDb: -2, q: 0.7 }, { kind: "bell", hz: 3600, gainDb: 4, q: 0.7 }, { kind: "bell", hz: 14000, gainDb: 4, q: 0.7 }] },
+  { name: "Dance", use: "tradicional", group: "traditional", bands: [{ kind: "bell", hz: 60, gainDb: 6, q: 0.7 }, { kind: "bell", hz: 910, gainDb: 2, q: 0.7 }, { kind: "bell", hz: 3600, gainDb: 4, q: 0.7 }, { kind: "bell", hz: 14000, gainDb: 1, q: 0.7 }] },
+  { name: "Folk", use: "tradicional", group: "traditional", bands: [{ kind: "bell", hz: 60, gainDb: 3, q: 0.7 }, { kind: "bell", hz: 3600, gainDb: 2, q: 0.7 }, { kind: "bell", hz: 14000, gainDb: -1, q: 0.7 }] },
+  { name: "Heavy metal", use: "tradicional", group: "traditional", bands: [{ kind: "bell", hz: 60, gainDb: 4, q: 0.7 }, { kind: "bell", hz: 230, gainDb: 1, q: 0.7 }, { kind: "bell", hz: 910, gainDb: 9, q: 0.7 }, { kind: "bell", hz: 3600, gainDb: 3, q: 0.7 }] },
+  { name: "Hip hop", use: "tradicional", group: "traditional", bands: [{ kind: "bell", hz: 60, gainDb: 5, q: 0.7 }, { kind: "bell", hz: 230, gainDb: 3, q: 0.7 }, { kind: "bell", hz: 3600, gainDb: 1, q: 0.7 }, { kind: "bell", hz: 14000, gainDb: 3, q: 0.7 }] },
+  { name: "Jazz", use: "tradicional", group: "traditional", bands: [{ kind: "bell", hz: 60, gainDb: 4, q: 0.7 }, { kind: "bell", hz: 230, gainDb: 2, q: 0.7 }, { kind: "bell", hz: 910, gainDb: -2, q: 0.7 }, { kind: "bell", hz: 3600, gainDb: 2, q: 0.7 }, { kind: "bell", hz: 14000, gainDb: 5, q: 0.7 }] },
+  { name: "Pop", use: "tradicional", group: "traditional", bands: [{ kind: "bell", hz: 60, gainDb: -1, q: 0.7 }, { kind: "bell", hz: 230, gainDb: 2, q: 0.7 }, { kind: "bell", hz: 910, gainDb: 5, q: 0.7 }, { kind: "bell", hz: 3600, gainDb: 1, q: 0.7 }, { kind: "bell", hz: 14000, gainDb: -2, q: 0.7 }] },
+  { name: "Rock", use: "tradicional", group: "traditional", bands: [{ kind: "bell", hz: 60, gainDb: 5, q: 0.7 }, { kind: "bell", hz: 230, gainDb: 3, q: 0.7 }, { kind: "bell", hz: 910, gainDb: -1, q: 0.7 }, { kind: "bell", hz: 3600, gainDb: 3, q: 0.7 }, { kind: "bell", hz: 14000, gainDb: 5, q: 0.7 }] },
+  { name: "Grave de referência", use: "fone de som neutro", group: "professional", bands: [{ kind: "low-shelf", hz: 105, gainDb: 6, q: 0.71 }] },
+  { name: "Grave contido", use: "menos grave que a referência", group: "professional", bands: [{ kind: "low-shelf", hz: 105, gainDb: 4, q: 0.71 }] },
+  { name: "Grave reforçado", use: "mais grave que a referência", group: "professional", bands: [{ kind: "low-shelf", hz: 105, gainDb: 10, q: 0.71 }] },
+  { name: "Sala de referência", use: "caixas neutras na sala", group: "professional", bands: [{ kind: "low-shelf", hz: 105, gainDb: 6.6, q: 0.71 }, { kind: "high-shelf", hz: 2500, gainDb: -2.4, q: 0.71 }] },
+  { name: "Sala hi-fi 1974", use: "caixas, som mais suave", group: "professional", bands: [{ kind: "high-shelf", hz: 304, gainDb: -1.2, q: 0.71 }, { kind: "high-shelf", hz: 2900, gainDb: -4.7, q: 0.34 }] },
+  { name: "Cinema (curva X)", use: "conferir mixagem de cinema", group: "professional", bands: [{ kind: "high-shelf", hz: 3180, gainDb: -3, q: 0.87 }, { kind: "high-shelf", hz: 11300, gainDb: -10.2, q: 0.52 }] },
+  { name: "Volume baixo", use: "ouvir baixo sem perder grave", group: "professional", bands: [{ kind: "low-shelf", hz: 131, gainDb: 11.7, q: 0.35 }, { kind: "high-shelf", hz: 10200, gainDb: 4.5, q: 0.83 }] },
+  { name: "Voz clara", use: "aulas, chamadas e podcasts", group: "professional", bands: [{ kind: "high-pass", hz: 80, gainDb: 0, q: 0.71 }, { kind: "bell", hz: 200, gainDb: -2, q: 1 }, { kind: "bell", hz: 1800, gainDb: 3, q: 0.8 }] },
+  { name: "Mais graves", use: "reforça a batida", group: "quick", bands: [{ kind: "low-shelf", hz: 120, gainDb: 5, q: 0.71 }] },
+  { name: "Menos graves", use: "tira o som abafado", group: "quick", bands: [{ kind: "low-shelf", hz: 120, gainDb: -5, q: 0.71 }] },
+  { name: "Mais agudos", use: "mais brilho", group: "quick", bands: [{ kind: "high-shelf", hz: 6000, gainDb: 5, q: 0.71 }] },
+  { name: "Menos agudos", use: "menos chiado", group: "quick", bands: [{ kind: "high-shelf", hz: 6000, gainDb: -5, q: 0.71 }] },
+  { name: "Vocais", use: "voz à frente da música", group: "quick", bands: [{ kind: "low-shelf", hz: 150, gainDb: -3, q: 0.71 }, { kind: "bell", hz: 2500, gainDb: 4, q: 0.7 }] },
+  { name: "Quente", use: "encorpado e macio", group: "quick", bands: [{ kind: "low-shelf", hz: 200, gainDb: 3, q: 0.6 }, { kind: "high-shelf", hz: 4000, gainDb: -3, q: 0.6 }] },
+  { name: "Alto-falantes pequenos", use: "notebooks e caixas pequenas", group: "quick", bands: [{ kind: "high-pass", hz: 90, gainDb: 0, q: 0.71 }, { kind: "bell", hz: 180, gainDb: 4, q: 0.9 }, { kind: "high-shelf", hz: 5000, gainDb: 2, q: 0.71 }] },
+  { name: "Eletrônica", use: "batida forte e brilho", group: "quick", bands: [{ kind: "low-shelf", hz: 90, gainDb: 6, q: 0.71 }, { kind: "bell", hz: 500, gainDb: -2, q: 0.8 }, { kind: "high-shelf", hz: 8000, gainDb: 4, q: 0.71 }] },
+  { name: "Acústica", use: "violão, voz e piano", group: "quick", bands: [{ kind: "bell", hz: 200, gainDb: 2, q: 0.7 }, { kind: "bell", hz: 2500, gainDb: 1.5, q: 0.8 }, { kind: "high-shelf", hz: 9000, gainDb: 3, q: 0.71 }] },
+];
