@@ -20,7 +20,7 @@ function AccordionTrigger({ children, ...props }: React.ComponentProps<typeof Ac
         {...props}
       >
         {children}
-        <CaretDownIcon aria-hidden className="text-muted-foreground size-4 shrink-0 transition-transform duration-150 group-data-[state=open]:rotate-180" />
+        <CaretDownIcon aria-hidden className="text-muted-foreground size-4 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );

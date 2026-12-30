@@ -31,7 +31,7 @@ test("a página não rola para o lado", async ({ page }) => {
     await page.goto("/");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `largura ${width}`).toBeLessThanOrEqual(0);
     // A janela esconde o que passa da borda, então a conta acima não vê um controle cortado.
-    const cut = await page.locator("#experimentar [role=slider], #experimentar figure, #experimentar [role=switch]").evaluateAll(
+    const cut = await page.locator("#experimentar [role=slider], #experimentar figure, #experimentar [role=switch], footer button, footer [role=img]").evaluateAll(
       (nodes) => nodes.filter((node) => node.getBoundingClientRect().right > innerWidth).length,
     );
     expect(cut, `controles cortados na largura ${width}`).toBe(0);
@@ -40,12 +40,31 @@ test("a página não rola para o lado", async ({ page }) => {
 
 test("experimentar um preset muda a curva", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Testar com música" }).click();
+  await page.getByRole("main").getByRole("link", { name: "Testar com música" }).click();
   const line = page.locator("#experimentar svg path[stroke-width='3']");
   const before = await line.getAttribute("d");
   await page.locator("label").filter({ hasText: /^Voz clara$/ }).click();
   await expect(page.getByTestId("volume-note")).toHaveText("Volume reduzido em 3,0 dB para não distorcer");
   await expect(line).not.toHaveAttribute("d", before ?? "");
+});
+
+test("a curva do rodapé vai de ponta a ponta e segue o preset", async ({ page }) => {
+  await page.goto("/");
+  const curve = page.getByTestId("footer-curve");
+  await curve.scrollIntoViewIfNeeded();
+  const line = curve.locator("path[stroke-width='3']");
+  const shape = () => line.getAttribute("d");
+  const demoShape = () => page.locator("#experimentar svg path[stroke-width='3']").getAttribute("d");
+  const before = await shape();
+  await page.locator("label").filter({ hasText: /^Voz clara$/ }).click();
+  await expect(line).not.toHaveAttribute("d", before ?? "");
+  await expect.poll(async () => (await shape()) === (await demoShape())).toBe(true);
+  const voice = await shape();
+  await page.getByRole("button", { name: "Próximo preset" }).click();
+  await expect(line).not.toHaveAttribute("d", voice ?? "");
+  const box = await curve.locator("svg").boundingBox();
+  expect(box?.x).toBe(0);
+  expect(box?.width).toBe(await page.evaluate(() => document.documentElement.clientWidth));
 });
 
 test("o tema escolhido continua depois de recarregar", async ({ page }) => {
@@ -67,6 +86,34 @@ test("cada modo mostra a própria tela, e uma pergunta abre", async ({ page }) =
   }
   await page.getByRole("button", { name: "O Afino é gratuito?" }).click();
   await expect(page.getByText("Ele é gratuito e de código aberto")).toBeVisible();
+});
+
+test("os elementos aparecem ao rolar, e nenhum fica escondido", async ({ page }) => {
+  await page.goto("/");
+  const waiting = page.locator("[data-reveal=waiting]");
+  await expect.poll(() => waiting.count()).toBeGreaterThan(10);
+  for (let i = 0; i < 60 && (await waiting.count()) > 0; i++) {
+    await page.mouse.wheel(0, 500);
+    await page.waitForTimeout(60);
+  }
+  await expect(waiting).toHaveCount(0);
+  await expect(page.getByRole("img", { name: "vander.dev" })).toBeInViewport();
+});
+
+test("com menos movimento no sistema, tudo já nasce visível", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator("[data-reveal=waiting]")).toHaveCount(0);
+});
+
+test.describe("sem JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("o conteúdo aparece", async ({ page }) => {
+    await page.goto("/");
+    expect(await page.locator("[data-reveal]").evaluateAll((nodes) => nodes.filter((node) => getComputedStyle(node).opacity === "0").length)).toBe(0);
+  });
 });
 
 test("um endereço errado mostra a página de erro", async ({ page }) => {

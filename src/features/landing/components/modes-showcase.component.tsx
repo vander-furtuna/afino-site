@@ -19,11 +19,12 @@ export function ModesShowcase() {
 
   return (
     <section id="modos" className="page py-14 md:py-20">
-      <h2 className="max-w-[22ch] text-3xl tracking-tight md:text-5xl">Comece simples e vá até onde quiser</h2>
+      <h2 data-reveal className="max-w-[22ch] text-3xl tracking-tight md:text-5xl">Comece simples e vá até onde quiser</h2>
       <Tabs.Root value={mode} onValueChange={setMode} className="mt-10 grid items-start gap-8 lg:grid-cols-[19rem_1fr] lg:gap-10">
         <Tabs.List aria-label="Modos do programa" className="grid gap-1">
           {MODES.map(({ id, name, description }) => (
             <Tabs.Trigger
+              data-reveal
               key={id}
               value={id}
               className="focus-ring hover:bg-selected data-[state=active]:bg-selected rounded-control relative px-5 py-4 text-left transition-colors"
@@ -42,7 +43,7 @@ export function ModesShowcase() {
           ))}
         </Tabs.List>
         {MODES.map(({ id, alt }) => (
-          <Tabs.Content key={id} value={id} tabIndex={-1}>
+          <Tabs.Content key={id} value={id} tabIndex={-1} data-reveal className="data-[state=active]:animate-swap">
             <AppWindow>
               {THEMES.map(({ theme, className }) => (
                 <Image key={theme} src={`/screens/${id}-${theme}.webp`} alt={alt} width={1482} height={899} unoptimized className={`w-full ${className}`} />

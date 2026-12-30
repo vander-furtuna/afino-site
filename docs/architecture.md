@@ -21,7 +21,7 @@ tests/
 - `app` só compõe. As seções ficam em `landing`, que usa `equalizer-demo` e `download`. Essas duas não conhecem `landing`.
 - `domain` calcula os coeficientes, usados tanto no desenho quanto no som. `infrastructure` só os entrega ao Web Audio. Não há serviço, repositório nem ação: a página não tem servidor nem dados remotos.
 - O som usa `IIRFilterNode` com os coeficientes do programa. O filtro pronto do navegador (`BiquadFilterNode`) ignora a largura das prateleiras e soaria diferente. O programa tem ainda um limitador, que a página não tem: aqui, só o pré-ganho evita a distorção.
-- O estado é local. O tema fica no atributo `data-theme` e no `localStorage`.
+- O `EqualizerProvider` guarda o preset e os controles, para a janela e o rodapé mostrarem a mesma curva. O resto do estado é local. O tema fica no atributo `data-theme` e no `localStorage`.
 
 ## Nomes
 

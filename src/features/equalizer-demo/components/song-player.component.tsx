@@ -28,7 +28,11 @@ export function SongPlayer({ song, status, position, onToggle, onSongChange, onS
     <div className="border-t px-4 py-3">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 sm:flex-nowrap">
         <Button variant="accent" size="icon" className="rounded-full" aria-label={active ? "Pausar" : "Tocar"} onClick={onToggle}>
-          {active ? <PauseIcon aria-hidden weight="fill" size={18} /> : <PlayIcon aria-hidden weight="fill" size={18} />}
+          {active ? (
+            <PauseIcon key="pause" aria-hidden weight="fill" size={18} className="animate-pop" />
+          ) : (
+            <PlayIcon key="play" aria-hidden weight="fill" size={18} className="animate-pop" />
+          )}
         </Button>
         <div className="relative min-w-0 flex-1 sm:max-w-80">
           <select

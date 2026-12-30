@@ -29,9 +29,9 @@ const ITEMS: SettingsListItem[] = [
 export function InstallNotes() {
   return (
     <section id="antes-de-instalar" className="page grid gap-8 py-14 md:py-20 lg:grid-cols-[19rem_1fr] lg:gap-10">
-      <h2 className="text-3xl tracking-tight md:text-5xl">Antes de instalar</h2>
+      <h2 data-reveal className="text-3xl tracking-tight md:text-5xl">Antes de instalar</h2>
       <div className="grid gap-4">
-        <div className="bg-caution rounded-control flex gap-4 border px-5 py-4">
+        <div data-reveal className="bg-caution rounded-control flex gap-4 border px-5 py-4">
           <WarningIcon aria-hidden weight="fill" size={24} className="text-caution-icon mt-0.5 shrink-0" />
           <p className="leading-relaxed">
             <strong className="font-semibold">Esta é uma versão beta.</strong> Ela funciona, mas foi testada em poucos computadores e pode ter

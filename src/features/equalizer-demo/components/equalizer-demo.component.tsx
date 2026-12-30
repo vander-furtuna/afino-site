@@ -1,25 +1,21 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import { AppWindow } from "@/shared/components/window/app-window.component";
 import { Slider } from "@/shared/components/ui/slider";
 import { Switch } from "@/shared/components/ui/switch";
 
-import { FACTORY_PRESETS } from "../constants/factory-presets.constant";
 import { SONGS } from "../constants/songs.constant";
-import { applyMix, curveDb, preGainDb, spreadFrequencies } from "../domain/curve.rule";
-import type { Mix, Preset } from "../domain/preset.entity";
+import type { Mix } from "../domain/preset.entity";
+import { useBassPulse } from "../hooks/use-bass-pulse.hook";
 import { useEqualizerPlayer } from "../hooks/use-equalizer-player.hook";
 import { CompareButton } from "./compare-button.component";
+import { useEqualizer } from "./equalizer-provider.component";
 import { PresetPicker } from "./preset-picker.component";
 import { ResponseCurve } from "./response-curve.component";
 import { SongCredit } from "./song-credit.component";
 import { SongPlayer } from "./song-player.component";
-
-const FREQUENCIES = spreadFrequencies(161);
-const NEUTRAL_MIX: Mix = { strength: 100, bass: 0, mid: 0, treble: 0 };
-const INITIAL_PRESET = FACTORY_PRESETS.find(({ name }) => name === "Eletrônica") ?? (FACTORY_PRESETS[0] as Preset);
 
 const TONES: { key: keyof Mix; label: string }[] = [
   { key: "bass", label: "Graves" },
@@ -43,21 +39,10 @@ function describeVolume(on: boolean, comparing: boolean, preGain: number): strin
 }
 
 export function EqualizerDemo() {
-  const [on, setOn] = useState(true);
-  const [preset, setPreset] = useState(INITIAL_PRESET);
-  const [mix, setMix] = useState(NEUTRAL_MIX);
-
-  const [comparing, setComparing] = useState(false);
+  const { on, setOn, preset, setPreset, mix, setMix, comparing, setComparing, levels, settings } = useEqualizer();
   const [song, setSong] = useState(SONGS[0]);
-
-  const { levels, settings } = useMemo(() => {
-    const bands = on ? applyMix(preset.bands, mix) : [];
-    // Na comparação, só os filtros saem. O volume continua o mesmo, porque o som mais alto sempre parece melhor.
-    const heard = comparing ? [] : bands;
-    return { levels: curveDb(heard, FREQUENCIES), settings: { bands: heard, preGainDb: preGainDb(bands) } };
-  }, [on, preset, mix, comparing]);
-
   const player = useEqualizerPlayer(song, settings);
+  useBassPulse(player.status === "playing", player.readBass);
 
   const setLevel = (key: keyof Mix) => ([value]: number[]) => {
     if (value !== undefined) setMix((current) => ({ ...current, [key]: value }));
@@ -83,7 +68,7 @@ export function EqualizerDemo() {
           </div>
           <div className="bg-layer min-w-0 border-t p-4 sm:p-6 md:rounded-tl-lg md:border-l">
             <div className="mb-4 flex items-start justify-between gap-4">
-              <div>
+              <div key={preset.name} className="animate-swap">
                 <h2 className="text-xl sm:text-2xl">{preset.name}</h2>
                 <p className="text-muted-foreground text-sm first-letter:uppercase">{preset.use}</p>
               </div>

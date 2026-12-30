@@ -1,14 +1,7 @@
 import { useEffect, useRef } from "react";
 
-import { FACTORY_PRESETS } from "../constants/factory-presets.constant";
-import type { Preset, PresetGroup } from "../domain/preset.entity";
-
-const GROUPS: { id: PresetGroup; label: string }[] = [
-  { id: "flat", label: "Sem ajuste" },
-  { id: "quick", label: "Ajustes rápidos" },
-  { id: "traditional", label: "Tradicionais" },
-  { id: "professional", label: "Referência" },
-];
+import { PRESET_GROUPS } from "../constants/preset-groups.constant";
+import type { Preset } from "../domain/preset.entity";
 
 /** A lista de presets: uma coluna no computador e uma fileira que rola para o lado no celular. */
 export function PresetPicker({ selected, onSelect }: { selected: Preset; onSelect: (preset: Preset) => void }) {
@@ -24,12 +17,12 @@ export function PresetPicker({ selected, onSelect }: { selected: Preset; onSelec
     <fieldset className="min-w-0">
       <legend className="sr-only">Preset</legend>
       <div ref={list} className="scrollbar-hidden relative flex gap-1 overflow-x-auto p-2 md:absolute md:inset-0 md:flex-col md:overflow-x-hidden md:overflow-y-auto">
-        {GROUPS.map(({ id, label }) => (
+        {PRESET_GROUPS.map(({ id, label, presets }) => (
           <fieldset key={id} aria-label={label} className="flex shrink-0 gap-1 md:flex-col md:pb-2">
             <p aria-hidden className="text-muted-foreground hidden px-3 pt-1 pb-1 text-xs md:block">
               {label}
             </p>
-            {FACTORY_PRESETS.filter(({ group }) => group === id).map((preset) => (
+            {presets.map((preset) => (
               <label
                 key={preset.name}
                 className="hover:bg-selected has-checked:bg-selected has-focus-visible:outline-foreground rounded-control relative flex h-9 shrink-0 cursor-pointer items-center px-3 text-sm whitespace-nowrap transition-colors has-focus-visible:outline-2 has-focus-visible:-outline-offset-2"

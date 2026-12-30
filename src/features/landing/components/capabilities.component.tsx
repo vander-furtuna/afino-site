@@ -38,7 +38,7 @@ const ITEMS: SettingsListItem[] = [
 export function Capabilities() {
   return (
     <section id="recursos" className="page grid gap-8 py-14 md:py-20 lg:grid-cols-[19rem_1fr] lg:gap-10">
-      <h2 className="text-3xl tracking-tight md:text-5xl">Feito para o Windows</h2>
+      <h2 data-reveal className="text-3xl tracking-tight md:text-5xl">Feito para o Windows</h2>
       <SettingsList items={ITEMS} />
     </section>
   );

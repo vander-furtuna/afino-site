@@ -5,7 +5,7 @@ import type * as React from "react";
 import { cn } from "@/shared/utils/cn.util";
 
 const buttonVariants = cva(
-  "focus-ring inline-flex shrink-0 items-center justify-center gap-2 rounded-control border font-normal whitespace-nowrap transition-colors duration-100 disabled:pointer-events-none [&_svg]:shrink-0",
+  "focus-ring inline-flex shrink-0 items-center justify-center gap-2 rounded-control border font-normal whitespace-nowrap transition-[color,background-color,border-color,scale] duration-150 active:scale-[0.97] disabled:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {

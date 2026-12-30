@@ -78,5 +78,7 @@ export function useEqualizerPlayer(song: Song, settings: EqualizerSettings) {
     if (element.current) element.current.currentTime = seconds;
   };
 
-  return { status, position, toggle, change, seek };
+  const readBass = useCallback(() => engine.current?.bassLevel() ?? 0, []);
+
+  return { status, position, toggle, change, seek, readBass };
 }

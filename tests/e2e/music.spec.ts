@@ -1,5 +1,9 @@
 import { expect, type Page, test } from "@playwright/test";
 
+// Num computador ocupado, a música demora a começar. As medidas do som continuam com a mesma tolerância.
+test.describe.configure({ timeout: 120_000 });
+const START = { timeout: 30_000 };
+
 /** Escuta a música antes dos filtros e o que a página manda para a saída, sem mudar o caminho do som. */
 async function tapSound(page: Page) {
   await page.addInitScript(() => {
@@ -46,7 +50,11 @@ test("os controles mudam o som que sai da página", async ({ page }) => {
   await page.goto("/");
   await page.locator("label").filter({ hasText: /^Plano$/ }).click();
   await page.getByRole("button", { name: "Tocar" }).click();
-  await expect(page.getByRole("slider", { name: "Posição na música" })).toHaveAttribute("aria-valuenow", /^[1-9]/);
+  await expect(page.getByRole("slider", { name: "Posição na música" })).toHaveAttribute("aria-valuenow", /^[1-9]/, START);
+
+  // O símbolo pulsa com o grave que está tocando.
+  const pulse = () => page.locator("img[data-pulse]").first().evaluate((node) => Number((node as HTMLElement).style.getPropertyValue("--pulse")));
+  await expect.poll(pulse, START).toBeGreaterThan(0.2);
 
   const flat = await measureChange(page);
   expect(Math.abs(flat.bass)).toBeLessThan(1);
@@ -82,7 +90,7 @@ test("nenhuma música é baixada antes do clique, e todas tocam", async ({ page 
   for (const { value } of await song.locator("option").evaluateAll((nodes) => nodes.map((node) => ({ value: (node as HTMLOptionElement).value })))) {
     await song.selectOption(value);
     await expect(page.getByTestId("song-credit").getByRole("link")).toHaveCount(2);
-    await expect(position).toHaveAttribute("aria-valuenow", /^[1-9]/);
+    await expect(position).toHaveAttribute("aria-valuenow", /^[1-9]/, START);
   }
   expect(requested.size).toBe(7);
 

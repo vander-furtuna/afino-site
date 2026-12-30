@@ -2,12 +2,7 @@ import { BrandLink } from "@/shared/components/brand/brand-link.component";
 import { ThemeToggle } from "@/shared/components/theme/theme-toggle.component";
 import { Button } from "@/shared/components/ui/button";
 
-const SECTIONS = [
-  { href: "#modos", label: "Modos" },
-  { href: "#recursos", label: "Recursos" },
-  { href: "#antes-de-instalar", label: "Antes de instalar" },
-  { href: "#perguntas", label: "Perguntas" },
-];
+import { SECTIONS } from "../constants/sections.constant";
 
 export function SiteHeader() {
   return (

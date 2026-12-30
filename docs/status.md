@@ -6,6 +6,8 @@ Atualizado em 30/12/2026.
 
 - Página única em português: apresentação, demonstração da curva, modos, recursos, cuidados antes de instalar, perguntas e botão de baixar.
 - Teste com música na janela do começo: sete trechos livres, presets, controles e comparação com o som original.
+- Rodapé com os logos do Afino e da vander.dev, seletor de preset e a curva de ponta a ponta.
+- Movimento na entrada das seções, nas interações e no ritmo da música.
 - Temas claro e escuro, versão para celular, página 404 e imagem para links compartilhados.
 - Lint, tipos, testes e CI escrita para o GitHub.
 

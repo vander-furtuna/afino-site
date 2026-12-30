@@ -22,12 +22,16 @@ interface Chain {
 export class EqualizerAudio {
   private readonly context = new AudioContext();
   private readonly source: MediaElementAudioSourceNode;
+  private readonly analyser: AnalyserNode;
+  private readonly spectrum: Float32Array<ArrayBuffer>;
   private current: Chain;
   private waiting: EqualizerSettings | null = null;
   private changing = false;
 
   constructor(element: HTMLAudioElement, settings: EqualizerSettings) {
     this.source = this.context.createMediaElementSource(element);
+    this.analyser = new AnalyserNode(this.context, { fftSize: 1024, smoothingTimeConstant: 0 });
+    this.spectrum = new Float32Array(this.analyser.frequencyBinCount);
     this.current = this.createChain(settings, 1);
   }
 
@@ -58,6 +62,12 @@ export class EqualizerAudio {
     }, FADE_SECONDS * 1000 + 20);
   }
 
+  /** A amplitude do grave que está saindo agora, até uns 140 Hz. */
+  bassLevel(): number {
+    this.analyser.getFloatFrequencyData(this.spectrum);
+    return this.spectrum.subarray(1, 4).reduce((sum, db) => sum + 10 ** (db / 20), 0);
+  }
+
   close(): void {
     void this.context.close();
   }
@@ -73,6 +83,7 @@ export class EqualizerAudio {
     const nodes = [preGain, ...filters, output];
     nodes.reduce<AudioNode>((from, to) => from.connect(to), this.source);
     output.connect(this.context.destination);
+    output.connect(this.analyser);
     return { input: preGain, output, nodes };
   }
 
