@@ -17,4 +17,5 @@ As telas do programa em `public/screens` são fotos do Afino de verdade, com dad
 | --- | --- |
 | Botão de baixar | Com versão publicada, leva ao GitHub. Sem ela, fica desligado e explica |
 | Links para o código | Só aparecem com versão publicada, porque antes o repositório é privado |
-| Demonstração | Ligada e desligada, com os mesmos avisos de volume do programa |
+| Demonstração | Ligada, desligada e em comparação, com os mesmos avisos de volume do programa |
+| Música | Parada, carregando, tocando e com falha. Nada toca nem é baixado antes do clique |

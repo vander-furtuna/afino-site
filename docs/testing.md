@@ -3,7 +3,8 @@
 | Camada | Ferramenta | O que cobre |
 | --- | --- | --- |
 | Cálculo da curva | Vitest, em Node | Os 26 presets, com três combinações de controles cada, contra o C++ do programa |
-| Componentes | Vitest com jsdom e Testing Library | Demonstração e botão de baixar |
+| Componentes | Vitest com jsdom e Testing Library | Demonstração, comparação, falha ao tocar e botão de baixar |
+| Som | Playwright | Compara a música antes e depois dos filtros, no mesmo instante, com diferença menor que 1,5 dB do previsto |
 | Página pronta | Playwright, em computador e celular | Erros, presets, tema, modos, corte lateral em cinco larguras e página 404 |
 | Acessibilidade | axe, dentro do Playwright | WCAG 2.2 A e AA, nos dois temas |
 

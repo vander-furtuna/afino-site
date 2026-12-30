@@ -30,6 +30,22 @@ describe("EqualizerDemo", () => {
     expect(note()).toBe("Volume reduzido em 1,0 dB para não distorcer");
   });
 
+  it("segurar para comparar tira o efeito só enquanto está pressionado", async () => {
+    const user = userEvent.setup();
+    const button = screen.getByRole("button", { name: "Segure para comparar" });
+    button.focus();
+    await user.keyboard("{ >}");
+    expect(note()).toBe("Ouvindo sem efeito");
+    await user.keyboard("{/ }");
+    expect(note()).toBe("Volume reduzido em 6,0 dB para não distorcer");
+  });
+
+  it("avisa quando o navegador não consegue tocar", async () => {
+    // O jsdom não tem AudioContext, como um navegador sem suporte.
+    await userEvent.click(screen.getByRole("button", { name: "Tocar" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Não consegui tocar esta música");
+  });
+
   it("desligado, volta ao som original e trava os controles", async () => {
     await userEvent.click(screen.getByRole("switch", { name: "Equalizador" }));
     expect(note()).toBe("Som original");

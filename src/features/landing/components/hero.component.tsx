@@ -26,16 +26,13 @@ export function Hero() {
         <div className="mt-8">
           <DownloadAction release={RELEASE} id="hero-download">
             <Button asChild size="lg">
-              <a href="#experimentar">Experimentar os presets</a>
+              <a href="#experimentar">Testar com música</a>
             </Button>
           </DownloadAction>
         </div>
       </div>
       <div id="experimentar" className="page scroll-mt-20">
         <EqualizerDemo />
-        <p className="text-muted-foreground mt-4 text-sm">
-          Esta demonstração desenha a mesma curva do programa. Ela não toca nem muda o som do seu computador.
-        </p>
       </div>
     </section>
   );

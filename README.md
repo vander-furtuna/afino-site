@@ -16,4 +16,4 @@ pnpm dev
 
 A documentação está em [docs](docs/README.md). O estado atual, em [docs/status.md](docs/status.md).
 
-Licença [Apache 2.0](LICENSE).
+Licença [Apache 2.0](LICENSE). As músicas têm licença própria, em [docs/music.md](docs/music.md).

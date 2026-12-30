@@ -5,16 +5,19 @@ Atualizado em 30/12/2026.
 ## Implementado
 
 - Página única em português: apresentação, demonstração da curva, modos, recursos, cuidados antes de instalar, perguntas e botão de baixar.
+- Teste com música na janela do começo: sete trechos livres, presets, controles e comparação com o som original.
 - Temas claro e escuro, versão para celular, página 404 e imagem para links compartilhados.
 - Lint, tipos, testes e CI escrita para o GitHub.
 
 ## Validado
 
 - Curva igual à do programa nos 26 presets, com diferença menor que 0,001 dB.
+- O som que sai do navegador segue os filtros, medido no Chrome.
 - Página pronta no Chrome, em tamanho de computador e de celular, sem erros de acessibilidade no axe.
 
 ## Não validado
 
+- O som, por ouvido: só por medição.
 - Firefox, Safari e Edge, celular de verdade e leitor de tela.
 - CI no GitHub e hospedagem: o repositório só existe no PC de Vander.
 

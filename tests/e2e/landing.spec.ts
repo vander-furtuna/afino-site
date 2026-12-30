@@ -40,7 +40,7 @@ test("a página não rola para o lado", async ({ page }) => {
 
 test("experimentar um preset muda a curva", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Experimentar os presets" }).click();
+  await page.getByRole("link", { name: "Testar com música" }).click();
   const line = page.locator("#experimentar svg path[stroke-width='3']");
   const before = await line.getAttribute("d");
   await page.locator("label").filter({ hasText: /^Voz clara$/ }).click();
