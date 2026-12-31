@@ -17,6 +17,8 @@ Inspirado no Fluent Design do Windows 11, com a identidade do Afino. Não usa lo
 
 As telas do programa em `public/screens` são fotos do Afino de verdade, com dados de exemplo e a barra de título trocada pela moldura da página. Refaça quando a janela mudar.
 
+**Banner dos links:** `src/app/opengraph-image.png`, 1200 × 630, feito por `pnpm share-image`. Fundo escuro, símbolo, nome e a curva do rodapé. O essencial fica no centro, porque alguns aplicativos cortam em quadrado.
+
 ## Estados
 
 | Elemento | Estados |

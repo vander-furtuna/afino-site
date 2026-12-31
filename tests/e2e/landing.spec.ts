@@ -25,20 +25,20 @@ for (const colorScheme of ["light", "dark"] as const) {
   });
 }
 
-test("a página não rola para o lado", async ({ page }) => {
-  // Fora do Windows, a fonte é outra e pode ser mais larga: o espaço extra entre as letras imita isso.
-  for (const [width, spacing] of [[320, "0"], [320, "0.06em"], [390, "0.06em"], [768, "0"], [1024, "0"], [1440, "0"]] as const) {
+// Fora do Windows, a fonte é outra e pode ser mais larga: o espaço extra entre as letras imita isso.
+for (const [width, spacing] of [[320, "0"], [320, "0.06em"], [390, "0.06em"], [768, "0"], [1024, "0"], [1440, "0"]] as const) {
+  test(`a página não rola para o lado: ${width} px, letras com espaço ${spacing}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
     await page.addStyleTag({ content: `* { letter-spacing: ${spacing} !important; }` });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `largura ${width}`).toBeLessThanOrEqual(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     // A janela esconde o que passa da borda, então a conta acima não vê um controle cortado.
     const cut = await page.locator("#experimentar [role=slider], #experimentar figure, #experimentar [role=switch], footer button, footer [role=img]").evaluateAll(
       (nodes) => nodes.filter((node) => node.getBoundingClientRect().right > innerWidth).length,
     );
-    expect(cut, `controles cortados na largura ${width}`).toBe(0);
-  }
-});
+    expect(cut, "controles cortados").toBe(0);
+  });
+}
 
 test("experimentar um preset muda a curva", async ({ page }) => {
   await page.goto("/");
@@ -118,7 +118,35 @@ test.describe("sem JavaScript", () => {
   });
 });
 
+test("a página se apresenta aos buscadores e aos links compartilhados", async ({ page, request }) => {
+  const site = "https://afino.vander.tec.br";
+  await page.goto("/");
+  const content = (selector: string) => page.locator(selector).getAttribute("content");
+
+  expect((await page.title()).length).toBeLessThanOrEqual(60);
+  expect((await content("meta[name=description]"))?.length).toBeLessThanOrEqual(160);
+  await expect(page.locator("link[rel=canonical]")).toHaveAttribute("href", new RegExp(`^${site}/?$`));
+  await expect(page.locator("h1")).toHaveCount(1);
+  expect(await content("meta[name='twitter:card']")).toBe("summary_large_image");
+
+  // O banner existe no endereço anunciado, no tamanho certo e leve o bastante para o WhatsApp.
+  expect(await content("meta[property='og:image:width']")).toBe("1200");
+  expect(await content("meta[property='og:image:height']")).toBe("630");
+  const banner = new URL((await content("meta[property='og:image']")) ?? "");
+  expect(banner.origin).toBe(site);
+  const image = await request.get(banner.pathname);
+  expect(image.headers()["content-type"]).toBe("image/png");
+  expect((await image.body()).length).toBeLessThan(300_000);
+
+  const data = JSON.parse((await page.locator("script[type='application/ld+json']").textContent()) ?? "");
+  expect(data["@graph"].map((item: { "@type": string }) => item["@type"])).toEqual(["WebSite", "SoftwareApplication"]);
+  expect(await (await request.get("/robots.txt")).text()).toContain(`Sitemap: ${site}/sitemap.xml`);
+  expect(await (await request.get("/sitemap.xml")).text()).toContain(`<loc>${site}/</loc>`);
+});
+
 test("um endereço errado mostra a página de erro", async ({ page }) => {
   expect((await page.goto("/nao-existe"))?.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "Esta página não existe" })).toBeVisible();
+  await expect(page.locator("meta[name=robots][content*=noindex]").first()).toBeAttached();
+  await expect(page.locator("link[rel=canonical]")).toHaveCount(0);
 });

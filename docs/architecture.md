@@ -2,7 +2,7 @@
 
 ```
 src/
-  app/                       rota única, tema e imagem de compartilhamento
+  app/                       rota única, tema, mapa do site e banner de compartilhamento
   features/
     landing/                 seções da página e os textos delas
     equalizer-demo/          a curva interativa
@@ -12,7 +12,7 @@ src/
       hooks/                 tocar, pausar, trocar e avançar a música
       components/
     download/                botão de baixar e a versão publicada
-  shared/                    botões, janela, tema e utilitários
+  shared/                    botões, janela, tema, utilitários, endereço e descrição do site
 tests/
   e2e/                       a página pronta, no navegador
   fixtures/                  curvas calculadas pelo programa em C++

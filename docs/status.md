@@ -1,6 +1,6 @@
 # Status
 
-Atualizado em 30/12/2026.
+Atualizado em 31/12/2026.
 
 ## Implementado
 
@@ -8,8 +8,10 @@ Atualizado em 30/12/2026.
 - Teste com música na janela do começo: sete trechos livres, presets, controles e comparação com o som original.
 - Rodapé com os logos do Afino e da vander.dev, seletor de preset e a curva de ponta a ponta.
 - Movimento na entrada das seções, nas interações e no ritmo da música.
-- Temas claro e escuro, versão para celular, página 404 e imagem para links compartilhados.
-- Lint, tipos, testes e CI escrita para o GitHub.
+- Temas claro e escuro, versão para celular, página 404 e banner para links compartilhados.
+- Dados para buscadores: título, descrição, endereço oficial, mapa do site, `robots.txt` e descrição do programa no formato do schema.org.
+- Lint, tipos, testes e CI no GitHub.
+- Workflow que publica a `main` no GitHub Pages. Ainda não rodou.
 
 ## Validado
 
@@ -25,9 +27,9 @@ Atualizado em 30/12/2026.
 
 ## Para publicar
 
-1. Publicar a beta do Afino e preencher `RELEASE` (`release.constant.ts`).
-2. Escolher o endereço e definir `NEXT_PUBLIC_SITE_URL` no build, para a imagem de compartilhamento.
-3. Vander autoriza abrir o repositório e publicar a página.
+1. Preencher `RELEASE` (`release.constant.ts`) com a beta, já publicada.
+2. Vander autoriza abrir o repositório e publicar a página.
+3. Seguir a ordem de [publishing.md](publishing.md).
 
 ## Depois
 

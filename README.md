@@ -12,7 +12,7 @@ pnpm dev
 | `pnpm verify` | Lint, tipos, testes e build |
 | `pnpm test:e2e` | Build e testes no navegador. Com `PLAYWRIGHT_CHANNEL=chrome`, usa o Chrome instalado |
 | `pnpm preview` | Abre a página pronta, de `out/`, em `http://localhost:3000` |
-| `pnpm share-image` | Refaz a imagem dos links compartilhados, com o `preview` aberto |
+| `pnpm share-image` | Refaz o banner dos links compartilhados e o ícone do iPhone, com o `preview` aberto |
 
 A documentação está em [docs](docs/README.md). O estado atual, em [docs/status.md](docs/status.md).
 
