@@ -26,9 +26,11 @@ for (const colorScheme of ["light", "dark"] as const) {
 }
 
 test("a página não rola para o lado", async ({ page }) => {
-  for (const width of [320, 390, 768, 1024, 1440]) {
+  // Fora do Windows, a fonte é outra e pode ser mais larga: o espaço extra entre as letras imita isso.
+  for (const [width, spacing] of [[320, "0"], [320, "0.06em"], [390, "0.06em"], [768, "0"], [1024, "0"], [1440, "0"]] as const) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
+    await page.addStyleTag({ content: `* { letter-spacing: ${spacing} !important; }` });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `largura ${width}`).toBeLessThanOrEqual(0);
     // A janela esconde o que passa da borda, então a conta acima não vê um controle cortado.
     const cut = await page.locator("#experimentar [role=slider], #experimentar figure, #experimentar [role=switch], footer button, footer [role=img]").evaluateAll(

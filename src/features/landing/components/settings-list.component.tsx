@@ -15,7 +15,7 @@ export function SettingsList({ items }: { items: readonly SettingsListItem[] }) 
           <ItemIcon aria-hidden size={24} className="mt-0.5 shrink-0" />
           <div>
             <h3 className="font-sans font-semibold">{title}</h3>
-            <p className="text-muted-foreground mt-0.5 leading-relaxed">{description}</p>
+            <p className="text-muted-foreground mt-0.5 leading-relaxed wrap-anywhere">{description}</p>
           </div>
         </li>
       ))}
