@@ -67,12 +67,12 @@ export function EqualizerDemo() {
             <PresetPicker selected={preset} onSelect={setPreset} />
           </div>
           <div className="bg-layer min-w-0 border-t p-4 sm:p-6 md:rounded-tl-lg md:border-l">
-            <div className="mb-4 flex items-start justify-between gap-4">
+            <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
               <div key={preset.name} className="animate-swap">
                 <h2 className="text-xl sm:text-2xl">{preset.name}</h2>
                 <p className="text-muted-foreground text-sm first-letter:uppercase">{preset.use}</p>
               </div>
-              <div className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 sm:justify-end">
                 <label className="flex h-9 items-center gap-3 text-sm">
                   {on ? "Ligado" : "Desligado"}
                   <Switch checked={on} onCheckedChange={setOn} aria-label="Equalizador" />
