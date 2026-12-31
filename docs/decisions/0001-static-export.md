@@ -2,7 +2,7 @@
 
 Data: 30/12/2026. Situação: aceita.
 
-A página não tem login, formulário nem dados remotos. O build grava arquivos prontos em `out/`, que qualquer hospedagem serve. O `firebase.json` já descreve o Firebase Hosting, escolhido no plano.
+A página não tem login, formulário nem dados remotos. O build grava arquivos prontos em `out/`, que qualquer hospedagem serve. A escolha está em [0002-github-pages.md](0002-github-pages.md).
 
 **Usadas:** Next.js, TypeScript, pnpm, Tailwind CSS, cva, clsx e tailwind-merge, Radix no formato do shadcn/ui, motion, Phosphor e Oxlint.
 
