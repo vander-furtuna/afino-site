@@ -7,7 +7,7 @@ const root = path.resolve(import.meta.dirname, "../out");
 const port = Number(process.argv[2] ?? 3000);
 const types = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml",
-  ".webp": "image/webp", ".mp3": "audio/mpeg", ".png": "image/png", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8", ".json": "application/json",
+  ".webp": "image/webp", ".mp3": "audio/mpeg", ".png": "image/png", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8", ".json": "application/json", ".xml": "application/xml",
 };
 
 if (!existsSync(root)) throw new Error("Rode `pnpm build` antes: a pasta out/ não existe.");

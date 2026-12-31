@@ -17,8 +17,6 @@ jobs:
   build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    env:
-      NEXT_PUBLIC_SITE_URL: https://afino.vander.tec.br
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

@@ -27,4 +27,8 @@ A ordem importa: configurar o domínio no GitHub antes de criar o registro evita
   ```
 
 - As músicas tocam num iPhone e num Mac, com Safari.
-- A imagem aparece ao compartilhar o link.
+- O banner aparece ao enviar o link no WhatsApp e no [depurador do Facebook](https://developers.facebook.com/tools/debug/). Os aplicativos guardam a versão antiga por um tempo.
+
+## Buscadores
+
+No [Google Search Console](https://search.google.com/search-console), adicionar `https://afino.vander.tec.br` e enviar `sitemap.xml`. A confirmação de que o domínio é seu usa um registro TXT no Registro.br. Aparecer na busca pode levar semanas.

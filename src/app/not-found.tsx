@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Button } from "@/shared/components/ui/button";
+
+export const metadata: Metadata = { title: "Página não encontrada | Afino" };
 
 export default function NotFound() {
   return (
