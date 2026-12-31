@@ -23,13 +23,11 @@ Atualizado em 31/12/2026.
 
 - O som, por ouvido: só por medição.
 - Firefox, Safari e Edge, celular de verdade e leitor de tela.
-- Hospedagem: a página ainda não foi publicada. O repositório no GitHub é privado.
+- Hospedagem: a primeira publicação sai com o merge da `release/0.1.0` na `main`. Falta conferir a página no endereço final.
 
 ## Para publicar
 
-1. Preencher `RELEASE` (`release.constant.ts`) com a beta, já publicada.
-2. Vander autoriza abrir o repositório e publicar a página.
-3. Seguir a ordem de [publishing.md](publishing.md).
+O repositório está aberto, e o GitHub Pages espera a primeira publicação. A ordem do que falta está em [publishing.md](publishing.md).
 
 ## Depois
 

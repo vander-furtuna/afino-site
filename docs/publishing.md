@@ -6,8 +6,8 @@ A página vai para o GitHub Pages, em `https://afino.vander.tec.br`. O workflow 
 
 A ordem importa: configurar o domínio no GitHub antes de criar o registro evita que outra pessoa publique nesse endereço.
 
-1. Vander autoriza abrir o repositório. O plano gratuito do GitHub só publica repositórios públicos.
-2. No GitHub, em Settings, Pages: escolher **GitHub Actions** como origem e preencher `afino.vander.tec.br` em **Custom domain**.
+1. **Feito em 31/12/2026:** Vander autoriza abrir o repositório. O plano gratuito do GitHub só publica repositórios públicos.
+2. **Feito em 31/12/2026:** no GitHub, em Settings, Pages, escolher **GitHub Actions** como origem e preencher `afino.vander.tec.br` em **Custom domain**.
 3. No Registro.br, na zona DNS de `vander.tec.br`, criar:
 
    | Nome | Tipo | Dados |
