@@ -15,7 +15,7 @@ export function DownloadAction({ release, id, children }: { release: Release | n
       <div className="flex flex-wrap gap-3">
         {release ? (
           <Button asChild variant="accent" size="lg">
-            <a href={release.url} aria-describedby={noteId}>
+            <a href={release.installerUrl} aria-describedby={noteId}>
               <DownloadSimpleIcon aria-hidden size={20} />
               Baixar a versão beta ({release.installedSize})
             </a>
@@ -31,6 +31,13 @@ export function DownloadAction({ release, id, children }: { release: Release | n
       <p id={noteId} className="text-muted-foreground mt-3 max-w-[52ch] text-sm">
         {release ? `Versão ${release.version}, para Windows 11 de 64 bits. Ocupa ${release.installedSize} depois de instalado, e o download tem ${release.downloadSize}.` : "A versão beta ainda não foi publicada."}
       </p>
+      {release && (
+        <p className="mt-2 text-sm">
+          <a href={release.notesUrl} target="_blank" rel="noopener" className="focus-ring rounded-control underline underline-offset-4">
+            Notas da versão e SHA-256<span className="sr-only"> (abre em outra aba)</span>
+          </a>
+        </p>
+      )}
     </div>
   );
 }

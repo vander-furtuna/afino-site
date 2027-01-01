@@ -1,7 +1,9 @@
 export interface Release {
   version: string;
-  /** Página da versão no GitHub, com o instalador e o SHA-256. */
-  url: string;
+  /** Link direto do instalador. */
+  installerUrl: string;
+  /** Página da versão no GitHub, com as notas e o SHA-256. */
+  notesUrl: string;
   /** Tamanho do arquivo baixado, como “16 MB”. */
   downloadSize: string;
   /** Espaço ocupado depois de instalar, como o Windows mostra em Aplicativos. */
