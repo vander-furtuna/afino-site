@@ -36,4 +36,12 @@ O que atrasou na primeira vez:
 
 ## Buscadores
 
-No [Google Search Console](https://search.google.com/search-console), adicionar `https://afino.vander.tec.br` e enviar `sitemap.xml`. A confirmação de que o domínio é seu usa um registro TXT no Registro.br. Aparecer na busca pode levar semanas.
+No [Google Search Console](https://search.google.com/search-console):
+
+1. Adicionar uma propriedade do tipo **Domínio**, com `vander.tec.br`. Ela vale também para `afino.vander.tec.br`.
+2. No Registro.br, criar um registro TXT com o nome vazio e o código que o Google mostrar. Não usar o nome `afino`: ele já tem um CNAME, que não aceita outro registro junto.
+3. Confirmar no Google. Se ele não encontrar o registro, esperar e tentar de novo.
+4. Em **Sitemaps**, enviar `https://afino.vander.tec.br/sitemap.xml`.
+5. Em **Inspeção de URL**, colar `https://afino.vander.tec.br/` e pedir a indexação.
+
+O registro TXT precisa continuar no Registro.br, porque o Google confere de novo de tempos em tempos. Aparecer na busca pode levar semanas.
