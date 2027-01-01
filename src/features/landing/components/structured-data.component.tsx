@@ -21,7 +21,8 @@ const DATA = {
       offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
       ...(RELEASE && {
         softwareVersion: RELEASE.version,
-        downloadUrl: RELEASE.url,
+        downloadUrl: RELEASE.installerUrl,
+        releaseNotes: RELEASE.notesUrl,
         fileSize: RELEASE.downloadSize,
         storageRequirements: RELEASE.installedSize,
         sameAs: REPOSITORY_URL,
