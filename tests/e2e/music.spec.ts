@@ -1,6 +1,8 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
+import { openPage } from "./open-page";
+
 // Num computador ocupado, a música demora a começar. As medidas do som continuam com a mesma tolerância.
 test.describe.configure({ timeout: 120_000 });
 const START = { timeout: 30_000 };
@@ -48,7 +50,7 @@ async function measureChange(page: Page) {
 
 test("os controles mudam o som que sai da página", async ({ page }) => {
   await tapSound(page);
-  await page.goto("/");
+  await openPage(page);
   await page.locator("label").filter({ hasText: /^Plano$/ }).click();
   await page.getByRole("button", { name: "Tocar" }).click();
   await expect(page.getByRole("slider", { name: "Posição na música" })).toHaveAttribute("aria-valuenow", /^[1-9]/, START);
@@ -79,7 +81,7 @@ test("os controles mudam o som que sai da página", async ({ page }) => {
 });
 
 test("a lista de músicas funciona pelo teclado e cabe na tela", async ({ page }) => {
-  await page.goto("/");
+  await openPage(page);
   const song = page.getByRole("combobox", { name: "Música" });
   await song.focus();
   await page.keyboard.press("Enter");
@@ -105,6 +107,8 @@ test("a lista de músicas funciona pelo teclado e cabe na tela", async ({ page }
   await expect(page.getByRole("option", { name: /^Metalmania/ })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(song).toHaveText("Metal: Metalmania");
+  // O foco volta para o campo um instante depois do texto. Sem ele, o Enter se perde.
+  await expect(song).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(list).toBeVisible();
   await page.keyboard.press("Escape");
@@ -115,7 +119,7 @@ test("a lista de músicas funciona pelo teclado e cabe na tela", async ({ page }
 test("nenhuma música é baixada antes do clique, e todas tocam", async ({ page }) => {
   const requested = new Set<string>();
   page.on("request", (request) => request.url().endsWith(".mp3") && requested.add(new URL(request.url()).pathname));
-  await page.goto("/");
+  await openPage(page);
   await page.waitForLoadState("networkidle");
   expect(requested.size).toBe(0);
 

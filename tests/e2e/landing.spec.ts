@@ -1,6 +1,8 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
+import { openPage } from "./open-page";
+
 /** Erros de console e pedidos com falha durante a visita. */
 function collectProblems(page: Page): string[] {
   const problems: string[] = [];
@@ -41,7 +43,7 @@ for (const [width, spacing] of [[320, "0"], [320, "0.06em"], [390, "0.06em"], [7
 }
 
 test("experimentar um preset muda a curva", async ({ page }) => {
-  await page.goto("/");
+  await openPage(page);
   await page.getByRole("main").getByRole("link", { name: "Testar com música" }).click();
   const line = page.locator("#experimentar svg path[stroke-width='3']");
   const before = await line.getAttribute("d");
@@ -51,7 +53,7 @@ test("experimentar um preset muda a curva", async ({ page }) => {
 });
 
 test("a curva do rodapé vai de ponta a ponta e segue o preset", async ({ page }) => {
-  await page.goto("/");
+  await openPage(page);
   const curve = page.getByTestId("footer-curve");
   await curve.scrollIntoViewIfNeeded();
   const line = curve.locator("path[stroke-width='3']");
@@ -71,7 +73,7 @@ test("a curva do rodapé vai de ponta a ponta e segue o preset", async ({ page }
 
 test("o tema escolhido continua depois de recarregar", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/");
+  await openPage(page);
   await page.getByRole("button", { name: /Trocar entre tema/ }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.reload();
@@ -79,7 +81,7 @@ test("o tema escolhido continua depois de recarregar", async ({ page }) => {
 });
 
 test("cada modo mostra a própria tela, e uma pergunta abre", async ({ page }) => {
-  await page.goto("/");
+  await openPage(page);
   for (const [name, screen] of [["Faixas", "Modo Faixas"], ["Avançado", "Modo Avançado"], ["Simples", "Modo Simples"]] as const) {
     await page.getByRole("tab", { name: new RegExp(`^${name}`) }).click();
     const image = page.getByRole("img", { name: new RegExp(screen) });
