@@ -19,7 +19,13 @@ const DATA = {
       isAccessibleForFree: true,
       license: "https://www.apache.org/licenses/LICENSE-2.0",
       offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
-      ...(RELEASE && { softwareVersion: RELEASE.version, downloadUrl: RELEASE.url, sameAs: REPOSITORY_URL }),
+      ...(RELEASE && {
+        softwareVersion: RELEASE.version,
+        downloadUrl: RELEASE.url,
+        fileSize: RELEASE.downloadSize,
+        storageRequirements: RELEASE.installedSize,
+        sameAs: REPOSITORY_URL,
+      }),
     },
   ],
 };
