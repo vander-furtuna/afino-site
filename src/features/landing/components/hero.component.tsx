@@ -22,7 +22,8 @@ export function Hero() {
       <div className="page pt-16 pb-14 md:pt-24 md:pb-20">
         <h1 className="animate-rise max-w-[13ch] text-5xl leading-[1.05] tracking-tight md:text-7xl">Ajuste o som do Windows inteiro</h1>
         <p className="animate-rise mt-6 [animation-delay:90ms] max-w-[46ch] text-lg leading-relaxed md:text-xl">
-          O Afino é um equalizador leve e de código aberto para Windows 11. Ele muda o som de tudo o que toca na saída que você escolher.
+          O Afino é um equalizador nativo para Windows 11, leve e de código aberto. Ele muda o som de tudo o que toca na saída que você escolher
+          e, com a janela fechada, usa menos de 3 MB de memória RAM.
         </p>
         <div className="animate-rise mt-8 [animation-delay:180ms]">
           <DownloadAction release={RELEASE} id="hero-download">

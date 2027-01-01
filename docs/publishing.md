@@ -8,14 +8,19 @@ A ordem importa: configurar o domínio no GitHub antes de criar o registro evita
 
 1. **Feito em 31/12/2026:** Vander autoriza abrir o repositório. O plano gratuito do GitHub só publica repositórios públicos.
 2. **Feito em 31/12/2026:** no GitHub, em Settings, Pages, escolher **GitHub Actions** como origem e preencher `afino.vander.tec.br` em **Custom domain**.
-3. No Registro.br, na zona DNS de `vander.tec.br`, criar:
+3. **Feito em 31/12/2026:** no Registro.br, na zona DNS de `vander.tec.br`, criar:
 
    | Nome | Tipo | Dados |
    | --- | --- | --- |
    | `afino` | CNAME | `vander-furtuna.github.io` |
 
-4. Fazer a `release/*` e o merge na `main`. O workflow publica.
-5. Quando o GitHub emitir o certificado, ligar **Enforce HTTPS** em Settings, Pages.
+4. **Feito em 31/12/2026:** fazer a `release/*` e o merge na `main`. O workflow publica.
+5. **Feito em 31/12/2026:** quando o GitHub emitir o certificado, ligar **Enforce HTTPS** em Settings, Pages.
+
+O que atrasou na primeira vez:
+
+- Entrar no modo avançado do Registro.br troca os servidores DNS do domínio. O registro só vale para a internet quando essa transição termina, e isso levou mais de uma hora.
+- O certificado não começou sozinho depois que o DNS respondeu. Remover o domínio em **Custom domain** e salvar de novo resolveu na hora.
 
 ## Conferir depois de publicar
 

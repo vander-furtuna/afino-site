@@ -1,12 +1,17 @@
-import { ArrowsLeftRightIcon, FeatherIcon, HeadphonesIcon, KeyboardIcon, LockKeyIcon, TrashIcon } from "@phosphor-icons/react/ssr";
+import { ArrowsLeftRightIcon, CpuIcon, FeatherIcon, HeadphonesIcon, KeyboardIcon, LockKeyIcon, TrashIcon } from "@phosphor-icons/react/ssr";
 
 import { SettingsList, type SettingsListItem } from "./settings-list.component";
 
 const ITEMS: SettingsListItem[] = [
   {
+    icon: CpuIcon,
+    title: "Nativo, dentro do áudio do Windows",
+    description: "Escrito em C++, sem driver nem placa de som virtual. O motor trabalha direto na saída escolhida.",
+  },
+  {
     icon: FeatherIcon,
-    title: "Roda dentro do áudio do Windows",
-    description: "Não instala driver nem placa de som virtual. O motor é escrito em C++ e trabalha direto na saída escolhida.",
+    title: "Leve na memória",
+    description: "Com a janela fechada, usa menos de 3 MB de memória RAM e o som continua ajustado. Com ela aberta, cerca de 50 MB.",
   },
   {
     icon: HeadphonesIcon,
