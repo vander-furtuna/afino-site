@@ -25,7 +25,7 @@ export function SiteFooter() {
               <Image src="/afino.svg" alt="" width={104} height={104} unoptimized className="-ml-2 size-16 md:-ml-4 md:size-26" />
               Afino
             </p>
-            <p className="text-muted-foreground mt-5 max-w-[38ch] text-lg">Equalizador leve e de código aberto para Windows 11, em versão beta.</p>
+            <p className="text-muted-foreground mt-5 max-w-[38ch] text-lg">Equalizador nativo, leve e de código aberto para Windows 11, em versão beta.</p>
           </div>
           <div data-reveal>
             <p className="text-muted-foreground mb-4 text-sm">Desenvolvido por</p>
